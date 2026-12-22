@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una carta de Navidad para ti</title>
+<meta name="claude:search" content="Carta de Navidad animada e interactiva. Se toca un sobre en una noche nevada y aparece un mensaje de amor con dos mapaches, un chihuahua y música navideña. Tarjeta romántica para dedicar.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;background:linear-gradient(#0b1533,#1c2f5e 70%,#2c4273);color:#fff;font-family:"Times New Roman",Times,serif;overflow-x:hidden;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:5}
+#inicio{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:24px}
+.luna{position:fixed;top:36px;left:12%;width:74px;height:74px;border-radius:50%;background:#f7f1d5;box-shadow:0 0 45px #f7f1d588}
+h1{font-family:"Times New Roman",Times,serif;font-size:clamp(2.6rem,13vw,4.6rem);color:#ffe9b0;text-shadow:0 0 18px #ffcf6b99;position:relative}
+#sobre{width:min(320px,86vw);aspect-ratio:3/2;border:0;background:none;cursor:pointer;animation:flota 3s ease-in-out infinite;position:relative}
+#sobre svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 18px #0008)}
+#solapa{transform-origin:150px 8px;transition:transform .7s}
+.abierto #solapa{transform:scaleY(-.75)}
+.pista{font-size:1.05rem;opacity:.85;animation:late 1.6s infinite}
+@keyframes flota{50%{transform:translateY(-10px)}}
+@keyframes late{50%{opacity:.35}}
+</style>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<main id="inicio">
+  <div class="luna"></div>
+  <h1>¡Feliz Navidad!</h1>
+  <button id="sobre" aria-label="Abrir la carta">
+    <svg viewBox="0 0 300 200">
+      <rect x="0" y="8" width="300" height="190" rx="10" fill="#9e1b2c"/>
+      <path d="M0 198 150 92 300 198Z" fill="#c22d3f"/>
+      <path d="M0 8 135 115 0 198ZM300 8 165 115 300 198Z" fill="#b02436"/>
+      <path id="solapa" d="M0 8H300L150 122Z" fill="#d23a4c" stroke="#e8b85c" stroke-width="2"/>
+      <circle cx="150" cy="112" r="24" fill="#e8b85c"/>
+      <path d="M150 124c-22-13-12-30 0-18 12-12 22 5 0 18Z" fill="#9e1b2c"/>
+    </svg>
+  </button>
+  <p class="pista">Toca el sobre 💌</p>
+</main>
+
+<style>
+#carta{display:none;position:relative;max-width:460px;margin:28px auto;padding:36px 26px;background:#fffaf0;color:#3d2a2a;border-radius:14px;border:3px double #c22d3f;box-shadow:0 20px 50px #0007;font-family:"Times New Roman",Times,serif;font-size:1.45rem;line-height:1.55;width:calc(100% - 28px)}
+#carta h2{color:#9e1b2c;font-size:2.2rem;margin-bottom:14px}
+#carta p{margin-bottom:14px;opacity:0;transform:translateY(12px);transition:.9s}
+#carta p.ver{opacity:1;transform:none}
+#carta svg{width:300px;max-width:100%;margin:6px auto;display:block}
+.firma{color:#9e1b2c;font-size:1.8rem}
+</style>
+<article id="carta">
+  <h2 id="para">Lindo mapache:</h2>
+  <p>Feliz Navidad, mi amor. En medio de tantas luces, prisas y planes, tú sigues siendo el lugar donde siempre quiero estar.</p>
+  <p>Gracias por cada conversación tarde, por las risas inesperadas y por hacer que los días ordinarios se sientan especiales.</p>
+  <p>Ojalá estas fiestas te traigan tanta paz como la que tú me das desde el momento en el que te conocí y que el próximo nos encuentre cumpliendo todavía más cosas juntos.</p>
+  <p>
+    <svg viewBox="0 0 280 160" role="img" aria-label="Dos mapaches con bufanda y un chihuahua blanco con manchas cafés">
+      <ellipse cx="140" cy="146" rx="134" ry="11" fill="#dbe8f5"/>
+      <g id="mapache">
+        <path d="M46 128C6 138-2 96 18 82c8 16 14 26 38 28Z" fill="#8b8f99"/>
+        <path d="M7 100q14 0 22-9l6 11q-12 12-28 12ZM15 128q12-8 19-20l11 4q-7 17-19 22Z" fill="#3a3d46"/>
+        <ellipse cx="66" cy="112" rx="28" ry="32" fill="#8b8f99"/>
+        <ellipse cx="66" cy="119" rx="18" ry="23" fill="#e9e6e1"/>
+        <path d="M34 46 38 14 60 32ZM98 46 94 14 72 32Z" fill="#8b8f99"/>
+        <path d="M40 36 41 23 51 31ZM92 36 91 23 81 31Z" fill="#3a3d46"/>
+        <ellipse cx="66" cy="58" rx="36" ry="31" fill="#a4a8b1"/>
+        <path d="M32 62q4-20 22-17l12 12 12-12q18-3 22 17-16 16-34 4-18 12-34-4Z" fill="#3a3d46"/>
+        <ellipse cx="66" cy="74" rx="17" ry="12" fill="#f4f1ec"/>
+        <circle cx="51" cy="58" r="5" fill="#fff"/><circle cx="81" cy="58" r="5" fill="#fff"/>
+        <circle cx="52" cy="59" r="3" fill="#111"/><circle cx="80" cy="59" r="3" fill="#111"/>
+        <ellipse cx="66" cy="69" rx="5" ry="3.5" fill="#111"/>
+        <path d="M60 77q6 5 12 0" stroke="#111" stroke-width="1.6" fill="none"/>
+        <path d="M40 84q26 13 52 0v10q-26 13-52 0Z" fill="#c22d3f"/>
+        <ellipse cx="53" cy="142" rx="11" ry="6" fill="#3a3d46"/><ellipse cx="79" cy="142" rx="11" ry="6" fill="#3a3d46"/>
+      </g>
+      <use href="#mapache" transform="translate(280 0) scale(-1 1)"/>
+      <path d="M188 84q26 13 52 0v10q-26 13-52 0Z" fill="#2f7d55"/>
+      <g stroke="#c9bfb2" stroke-width="1.2">
+        <path d="M154 133q18-1 15-19" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="140" cy="127" rx="17" ry="18" fill="#fff"/>
+        <path d="M128 105 109 74q21 1 28 19ZM152 105 171 74q-21 1-28 19Z" fill="#fff"/>
+      </g>
+      <path d="M126 99 115 80q13 2 17 13Z" fill="#f2b8b5"/>
+      <path d="M154 99 165 80q-13 2-17 13Z" fill="#f2b8b5"/>
+      <ellipse cx="140" cy="105" rx="19" ry="17" fill="#fff" stroke="#c9bfb2" stroke-width="1.2"/>
+      <path d="M143 90q14 0 15 14-6 10-13 3-6-8-2-17Z" fill="#9a6338"/>
+      <ellipse cx="130" cy="132" rx="6" ry="8" fill="#9a6338"/>
+      <circle cx="133" cy="103" r="3.6" fill="#111"/><circle cx="148" cy="103" r="3.6" fill="#111"/>
+      <circle cx="134" cy="102" r="1.1" fill="#fff"/><circle cx="149" cy="102" r="1.1" fill="#fff"/>
+      <ellipse cx="140" cy="111" rx="3.2" ry="2.4" fill="#111"/>
+      <path d="M136 116q4 3 8 0" stroke="#111" stroke-width="1.2" fill="none"/>
+      <ellipse cx="133" cy="144" rx="6" ry="4" fill="#fff" stroke="#c9bfb2"/><ellipse cx="147" cy="144" rx="6" ry="4" fill="#fff" stroke="#c9bfb2"/>
+      <path d="M140 52c-30-18-17-43 0-26 17-17 30 8 0 26Z" fill="#e0475b"/>
+    </svg>
+  </p>
+  <p class="firma">Para mi lindo bb ❤️</p>
+</article>
+
+<script>
+const c=document.getElementById('nieve'),x=c.getContext('2d');
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function medir(){c.width=innerWidth;c.height=innerHeight}
+medir();addEventListener('resize',medir);
+const copos=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.6+.8,v:Math.random()*.0014+.0006}));
+let t=0;
+(function nieva(){
+  x.clearRect(0,0,c.width,c.height);x.fillStyle='#ffffffcc';t+=.01;
+  for(const f of copos){f.y=(f.y+f.v)%1;x.beginPath();x.arc(f.x*c.width+Math.sin(t+f.r*9)*12,f.y*c.height,f.r,0,7);x.fill()}
+  if(!quieto)requestAnimationFrame(nieva)
+})();
+
+// "Jingle Bells" (dominio público), tocada con campanitas
+function musica(){
+  try{
+    const a=new (window.AudioContext||window.webkitAudioContext)();
+    const n={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};
+    let d=a.currentTime+.1;
+    "E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2".split(' ').forEach(s=>{
+      const dur=parseFloat(s.slice(1))*.28,o=a.createOscillator(),g=a.createGain();
+      o.type='triangle';o.frequency.value=n[s[0]];
+      g.gain.setValueAtTime(.18,d);g.gain.exponentialRampToValueAtTime(.001,d+dur);
+      o.connect(g).connect(a.destination);o.start(d);o.stop(d+dur);d+=dur;
+    });
+  }catch(e){}
+}
+const sobre=document.getElementById('sobre');
+sobre.addEventListener('click',()=>{
+  sobre.classList.add('abierto');sobre.disabled=true;musica();
+  setTimeout(()=>{
+    document.getElementById('inicio').style.display='none';
+    const carta=document.getElementById('carta');carta.style.display='block';scrollTo(0,0);
+    carta.querySelectorAll('p').forEach((p,i)=>setTimeout(()=>p.classList.add('ver'),300+i*900));
+  },900);
+});
+</script>
+</body>
+</html>
