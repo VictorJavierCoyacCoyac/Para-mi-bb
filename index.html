@@ -3,55 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Una carta de Navidad para ti</title>
-<meta name="claude:search" content="Carta de Navidad animada e interactiva. Se toca un sobre en una noche nevada y aparece un mensaje de amor con dos mapaches, un chihuahua y música navideña. Tarjeta romántica para dedicar.">
+<title>Árbol de Navidad en ASCII</title>
+<meta name="claude:search" content="Árbol de Navidad hecho con caracteres ASCII que se construye en 3D y gira, con luces, regalos, un reno y nieve. Se puede arrastrar para girarlo y tocar para repetir la animación.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;min-height:100dvh;background:linear-gradient(#0b1533,#1c2f5e 70%,#2c4273);color:#fff;font-family:"Times New Roman",Times,serif;overflow-x:hidden;text-align:center}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#07090a}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+p{position:fixed;left:0;right:0;text-align:center;font-family:"Times New Roman",Times,serif;pointer-events:none;opacity:0;transition:opacity 2s}
+#tip{bottom:14px;font-size:.95rem;color:#8d958f}
+p.ver{opacity:1}
+#regalo{position:fixed;display:none;width:130px;height:130px;margin:-65px;border:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle,#6fc3ff88,#3f8fe044 45%,transparent 70%);animation:pulso 1.3s ease-in-out infinite}
+#regalo span{position:absolute;left:0;right:0;top:-24px;font:1.15rem "Times New Roman",Times,serif;color:#cfeaff;text-shadow:0 0 10px #3f8fe0}
+#regalo.ver{display:block}
+@keyframes pulso{50%{transform:scale(1.18);opacity:.7}}
+#fondo{position:fixed;inset:0;display:none;overflow-y:auto;background:#07090ae6;padding:20px 14px}
+#fondo.ver{display:block;animation:sale .8s ease-out}
+@keyframes sale{from{opacity:0;transform:translateY(30vh) scale(.3)}}
+#carta{max-width:460px;margin:0 auto;padding:32px 24px;background:#fffaf0;color:#3d2a2a;border-radius:14px;border:3px double #c22d3f;font:1.3rem/1.55 "Times New Roman",Times,serif;text-align:center}
+#carta h2{color:#9e1b2c;font-size:2.1rem;margin-bottom:14px}
+#carta p{position:static;opacity:1;margin-bottom:14px}
+#carta svg{width:300px;max-width:100%;display:block;margin:6px auto}
+#carta .firma{color:#9e1b2c;font-size:1.8rem}
+#volver{display:block;margin:16px auto;padding:10px 22px;border:1px solid #fff6;border-radius:30px;background:none;color:#fff;font:1.05rem "Times New Roman",Times,serif}
 </style>
 </head>
 <body>
-<style>
-#nieve{position:fixed;inset:0;pointer-events:none;z-index:5}
-#inicio{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:24px}
-.luna{position:fixed;top:36px;left:12%;width:74px;height:74px;border-radius:50%;background:#f7f1d5;box-shadow:0 0 45px #f7f1d588}
-h1{font-family:"Times New Roman",Times,serif;font-size:clamp(2.6rem,13vw,4.6rem);color:#ffe9b0;text-shadow:0 0 18px #ffcf6b99;position:relative}
-#sobre{width:min(320px,86vw);aspect-ratio:3/2;border:0;background:none;cursor:pointer;animation:flota 3s ease-in-out infinite;position:relative}
-#sobre svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 14px 18px #0008)}
-#solapa{transform-origin:150px 8px;transition:transform .7s}
-.abierto #solapa{transform:scaleY(-.75)}
-.pista{font-size:1.05rem;opacity:.85;animation:late 1.6s infinite}
-@keyframes flota{50%{transform:translateY(-10px)}}
-@keyframes late{50%{opacity:.35}}
-</style>
-<canvas id="nieve" aria-hidden="true"></canvas>
-<main id="inicio">
-  <div class="luna"></div>
-  <h1>¡Feliz Navidad!</h1>
-  <button id="sobre" aria-label="Abrir la carta">
-    <svg viewBox="0 0 300 200">
-      <rect x="0" y="8" width="300" height="190" rx="10" fill="#9e1b2c"/>
-      <path d="M0 198 150 92 300 198Z" fill="#c22d3f"/>
-      <path d="M0 8 135 115 0 198ZM300 8 165 115 300 198Z" fill="#b02436"/>
-      <path id="solapa" d="M0 8H300L150 122Z" fill="#d23a4c" stroke="#e8b85c" stroke-width="2"/>
-      <circle cx="150" cy="112" r="24" fill="#e8b85c"/>
-      <path d="M150 124c-22-13-12-30 0-18 12-12 22 5 0 18Z" fill="#9e1b2c"/>
-    </svg>
-  </button>
-  <p class="pista">Toca el sobre 💌</p>
-</main>
-
-<style>
-#carta{display:none;position:relative;max-width:460px;margin:28px auto;padding:36px 26px;background:#fffaf0;color:#3d2a2a;border-radius:14px;border:3px double #c22d3f;box-shadow:0 20px 50px #0007;font-family:"Times New Roman",Times,serif;font-size:1.45rem;line-height:1.55;width:calc(100% - 28px)}
-#carta h2{color:#9e1b2c;font-size:2.2rem;margin-bottom:14px}
-#carta p{margin-bottom:14px;opacity:0;transform:translateY(12px);transition:.9s}
-#carta p.ver{opacity:1;transform:none}
-#carta svg{width:300px;max-width:100%;margin:6px auto;display:block}
-.firma{color:#9e1b2c;font-size:1.8rem}
-</style>
+<canvas id="c" aria-label="Árbol de Navidad animado hecho con caracteres"></canvas>
+<p id="tip">Desliza para girar · toca para repetir</p>
+<button id="regalo" aria-label="Abrir el regalo azul"><span>Ábreme ✨</span></button>
+<div id="fondo">
 <article id="carta">
-  <h2 id="para">Lindo mapache:</h2>
+  <h2 id="para">Con amor para mi Lindo Mapache</h2>
   <p>Feliz Navidad, mi amor. En medio de tantas luces, prisas y planes, tú sigues siendo el lugar donde siempre quiero estar.</p>
   <p>Gracias por cada conversación tarde, por las risas inesperadas y por hacer que los días ordinarios se sientan especiales.</p>
   <p>Ojalá estas fiestas te traigan tanta paz como la que tú me das desde el momento en el que te conocí y que el próximo nos encuentre cumpliendo todavía más cosas juntos.</p>
@@ -97,19 +79,113 @@ h1{font-family:"Times New Roman",Times,serif;font-size:clamp(2.6rem,13vw,4.6rem)
   </p>
   <p class="firma">Para mi lindo bb ❤️</p>
 </article>
-
+<button id="volver">Volver al árbol</button>
+</div>
 <script>
-const c=document.getElementById('nieve'),x=c.getContext('2d');
-const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function medir(){c.width=innerWidth;c.height=innerHeight}
+const cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:false,powerPreference:'high-performance'});
+let W,H,S,dpr;
+function medir(){dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;S=Math.min(W/2.5,H/3.7)}
 medir();addEventListener('resize',medir);
-const copos=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.6+.8,v:Math.random()*.0014+.0006}));
-let t=0;
-(function nieva(){
-  x.clearRect(0,0,c.width,c.height);x.fillStyle='#ffffffcc';t+=.01;
-  for(const f of copos){f.y=(f.y+f.v)%1;x.beginPath();x.arc(f.x*c.width+Math.sin(t+f.r*9)*12,f.y*c.height,f.r,0,7);x.fill()}
-  if(!quieto)requestAnimationFrame(nieva)
-})();
+
+let semilla=7;const r=()=>(semilla=(semilla*16807)%2147483647)/2147483647;
+const pts=[];
+// y = altura; t = segundo en que aparece
+function p(x,y,z,ch,col,t,tam=1,brillo=0){pts.push({x,y,z,ch,col,t,tam,brillo,f:r()*6.3})}
+const pick=a=>a[r()*a.length|0];
+
+// anillos del piso
+[[1.12,230],[1.02,210],[.8,150],[.55,100],[.3,60]].forEach(([R,n],i)=>{for(let k=0;k<n;k++){const a=k/n*6.283;p(Math.cos(a)*R,0,Math.sin(a)*R,pick('=+*:'),pick(['#b9b45a','#d8d27a','#8f8a3e']),.1+i*.25+k/n*.9,1.15)}});
+// tronco
+for(let k=0;k<260;k++){const a=r()*6.283,h=r()*.42;p(Math.cos(a)*.1,h,Math.sin(a)*.1,pick('|#H'),pick(['#8a5a32','#a8713f']),2+h*2)}
+// follaje en pisos
+const verdes=['#1f7a3d','#2e9e4f','#49b95c','#7fcf6a','#17602f'];
+for(let piso=0;piso<7;piso++){const base=.32+piso*.24,R=.78-piso*.095,alto=.42;
+  for(let k=0;k<620-piso*65;k++){const u=Math.pow(r(),.8),a=r()*6.283,rad=R*(1-u)*(.72+r()*.33);
+    p(Math.cos(a)*rad,base+u*alto-(rad/R)*.06,Math.sin(a)*rad,pick('&%#*^@/\\'),pick(verdes),2.7+(base+u*alto)*1.5)}}
+// guirnalda dorada
+for(let k=0;k<260;k++){const u=k/260,h=.42+u*1.6,a=u*28,R=.77*(1-u)+.07;p(Math.cos(a)*R,h,Math.sin(a)*R,'~','#ffd76a',6+u*1.6,.9,1)}
+// esferas y luces
+for(let k=0;k<110;k++){const u=r()*.93,h=.4+u*1.6,a=r()*6.283,R=.74*(1-u)+.05;p(Math.cos(a)*R,h,Math.sin(a)*R,pick('oO@'),pick(['#ff4d5e','#ffd23f','#4db8ff','#ff7ad9','#ffffff']),6.6+r()*1.6,1.35,1)}
+// estrella
+p(0,2.22,0,'★','#ffe27a',8.2,4.2,1);
+for(let k=0;k<50;k++){const a=r()*6.283,b=r()*3.14,d=.08+r()*.09;p(Math.cos(a)*Math.sin(b)*d,2.22+Math.cos(b)*d,Math.sin(a)*Math.sin(b)*d,pick('+*.'),'#ffe9a8',8.4+r()*.4,.8,1)}
+// regalos
+[[-.55,.45,.2,'#e23b4e'],[.5,.55,.24,'#3f8fe0'],[.1,.72,.17,'#c65bd6'],[-.62,-.35,.22,'#e8a92c'],[.66,-.25,.18,'#e23b4e'],[-.05,-.7,.2,'#35b59a']].forEach(([cx,cz,l,col],i)=>{
+  for(let k=0;k<210;k++){let x=r()-.5,y=r(),z=r()-.5;const cara=r()*5|0;if(cara==0)x=-.5;else if(cara==1)x=.5;else if(cara==2)z=-.5;else if(cara==3)z=.5;else y=1;
+    const lazo=Math.abs(x)<.09||Math.abs(z)<.09;p(cx+x*l,y*l,cz+z*l,lazo?'+':'#',lazo?'#ffe9a8':col,8.6+i*.22+y*.3,.85)}
+  for(let k=0;k<24;k++){const a=k/24*6.283,q=Math.sin(a*2)*l*.3;p(cx+Math.cos(a)*q,l+.015+Math.abs(Math.sin(a*2))*l*.22,cz+Math.sin(a)*q,'@','#ffe9a8',9+i*.22,.8)}});
+// regalo azul especial
+const L=.34;
+for(let k=0;k<900;k++){let x=r()-.5,y=r(),z=r()-.5;const cara=r()*5|0;if(cara==0)x=-.5;else if(cara==1)x=.5;else if(cara==2)z=-.5;else if(cara==3)z=.5;else y=1;
+  const lazo=Math.abs(x)<.07||Math.abs(z)<.07,tapa=y>.76;
+  p(x*L*(tapa?1.1:1),y*L,z*L*(tapa?1.1:1),lazo?'+':'#',lazo?'#ffffff':pick(['#2f7fe8','#4da3ff','#6fc3ff']),11.4+y*.3,1,tapa?3:2)}
+for(let k=0;k<70;k++){const a=k/70*6.283,q=Math.sin(a*2)*L*.34;p(Math.cos(a)*q,L+.02+Math.abs(Math.sin(a*2))*L*.24,Math.sin(a)*q,'@','#ffffff',11.9,.9,3)}
+// reno blanco
+(function(){const bx=.28,bz=.92;
+  const linea=(a,b,n,gr,ch)=>{for(let k=0;k<n;k++){const u=r();p(bx+a[0]+(b[0]-a[0])*u+(r()-.5)*gr,a[1]+(b[1]-a[1])*u+(r()-.5)*gr,bz+(r()-.5)*gr,ch||pick('*%:'),'#f1f4f6',10+r()*.8,.75)}};
+  linea([-.14,.2],[.1,.21],120,.09);linea([.09,.23],[.16,.38],40,.045);linea([.14,.4],[.24,.37],35,.055);
+  [-.13,-.08,.06,.11].forEach(x=>linea([x,.18],[x,0],16,.012,'|'));
+  linea([.15,.43],[.1,.55],14,.008,'Y');linea([.17,.43],[.23,.55],14,.008,'Y');linea([-.15,.23],[-.19,.28],8,.02);
+  p(bx+.255,.37,bz,'●','#ff3b4a',10.8,1.2,1)})();
+
+let t0=null,giro=0,vel=0,arr=null,movido=0,ant=0;
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+cv.addEventListener('pointerdown',e=>{arr=e.clientX;movido=0;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(arr===null)return;const d=e.clientX-arr;arr=e.clientX;giro+=d*.008;movido+=Math.abs(d)});
+cv.addEventListener('pointerup',()=>{if(movido<6){t0=null;abierto=null;tip.className=''}arr=null});
+cv.addEventListener('pointercancel',()=>arr=null);
+const tip=document.getElementById('tip');
+
+// cada carácter se dibuja una sola vez en una textura; la tarjeta gráfica hace el resto
+const glifos=[...new Set(pts.map(q=>q.ch).concat('.','*'))],N=8;
+const atlas=document.createElement('canvas');atlas.width=atlas.height=512;
+{const x=atlas.getContext('2d');x.font='bold 54px monospace';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';glifos.forEach((c,i)=>x.fillText(c,i%N*64+32,(i/N|0)*64+34))}
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const datos=[];
+const mete=(x,y,z,col,t,tam,br,f,ch)=>datos.push(x,y,z,...rgb(col),t,tam,br,f,glifos.indexOf(ch));
+for(const q of pts)mete(q.x,q.y,q.z,q.col,q.t,q.tam,q.brillo,q.f,q.ch);
+// nevada leve: los copos grandes están más cerca, brillan más y caen más rápido
+for(let i=0;i<260;i++){const cerca=r(),k=r();mete(r(),r(),.018+cerca*.035+r()*.008,'#e8f2fb',0,.35+cerca*.55,-1,r()*6.3,k<.4?'.':k<.85?'*':'+')}
+const total=datos.length/11;
+function shader(tipo,src){const s=gl.createShader(tipo);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}
+const prog=gl.createProgram();
+gl.attachShader(prog,shader(gl.VERTEX_SHADER,`
+attribute vec3 pos,col;attribute vec4 a;attribute float gi;
+uniform float t,seg,giro,S,dpr,abre;uniform vec2 res;
+varying vec3 vc;varying vec2 celda;
+void main(){
+  float ap=a.x,tam=a.y,br=a.z,f=a.w,z=S*.042*tam,luz=1.;vec2 p;float prof=.99;
+  if(br<0.){p=vec2(pos.x*res.x+sin(seg*.8+f)*(6.+tam*14.),fract(pos.y+seg*pos.z)*(res.y+30.)-15.);z=5.+tam*tam*17.;luz=tam;}
+  else{
+    float e=t-ap;if(e<0.){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=0.;return;}
+    vec3 q=pos;float ang=giro,cae=0.;
+    if(br>1.5){ang=.6;cae=max(0.,1.-e/1.3);cae*=cae*2.6;
+      if(br>2.5){q.y+=abre*1.3;q.x+=abre*.45;}else{q.xz*=1.+abre*.25;}}
+    float co=cos(ang),si=sin(ang),X=q.x*co-q.z*si,Z=q.x*si+q.z*co+(br>1.5?1.15:0.),y=q.y-.95;
+    float Y=y*.9359-Z*.3523,D=Z*.9359+y*.3523,k=4.2/(4.2-D),baja=max(0.,1.-e*1.6);
+    p=vec2(res.x/2.+X*k*S,res.y*.53-(Y+baja*baja*.5+cae)*k*S);
+    z*=k;prof=-D*.25;
+    luz=br>1.5?(1.05+.35*sin(seg*4.))*min(1.,e*3.):(br>0.?.75+.25*sin(seg*4.+f):clamp(.75+D*.35,.35,1.))*min(1.,e*2.);
+  }
+  gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,prof,1.);
+  gl_PointSize=z*dpr;vc=col*luz;celda=vec2(mod(gi,8.),floor(gi/8.));
+}`));
+gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,`
+precision mediump float;uniform sampler2D tex;varying vec3 vc;varying vec2 celda;
+void main(){float al=texture2D(tex,(celda+gl_PointCoord)/8.).a;if(al<.35)discard;gl_FragColor=vec4(mix(vec3(.027,.035,.039),vc,al),1.);}`));
+gl.linkProgram(prog);gl.useProgram(prog);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(datos),gl.STATIC_DRAW);
+[['pos',3,0],['col',3,3],['a',4,6],['gi',1,10]].forEach(([n,k,o])=>{const l=gl.getAttribLocation(prog,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,k,gl.FLOAT,false,44,o*4)});
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+gl.enable(gl.DEPTH_TEST);gl.clearColor(.027,.035,.039,1);
+const U=n=>gl.getUniformLocation(prog,n),ut=U('t'),useg=U('seg'),ug=U('giro'),uS=U('S'),ud=U('dpr'),ur=U('res'),ua=U('abre');
+const regalo=document.getElementById('regalo'),fondo=document.getElementById('fondo');
+let abierto=null;
+regalo.addEventListener('click',()=>{abierto=performance.now()/1000;regalo.className='';musica();setTimeout(()=>{fondo.className='ver';fondo.scrollTop=0},900)});
+document.getElementById('volver').addEventListener('click',()=>{fondo.className='';abierto=null});
+// coloca el brillo sobre la caja
+function coloca(){const y=L/2-.95,z=1.15,Y=y*.9359-z*.3523,D=z*.9359+y*.3523,k=4.2/(4.2-D);regalo.style.left=W/2+'px';regalo.style.top=H*.53-Y*k*S+'px'}
 
 // "Jingle Bells" (dominio público), tocada con campanitas
 function musica(){
@@ -125,15 +201,17 @@ function musica(){
     });
   }catch(e){}
 }
-const sobre=document.getElementById('sobre');
-sobre.addEventListener('click',()=>{
-  sobre.classList.add('abierto');sobre.disabled=true;musica();
-  setTimeout(()=>{
-    document.getElementById('inicio').style.display='none';
-    const carta=document.getElementById('carta');carta.style.display='block';scrollTo(0,0);
-    carta.querySelectorAll('p').forEach((p,i)=>setTimeout(()=>p.classList.add('ver'),300+i*900));
-  },900);
-});
+function cuadro(ms){
+  const seg=ms/1000;if(t0===null)t0=seg;const t=quieto?99:seg-t0,dt=Math.min(seg-ant,.25);ant=seg;
+  if(arr===null&&!quieto)giro+=dt*.45;
+  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(ut,t);gl.uniform1f(useg,quieto?0:seg);gl.uniform1f(ug,giro);gl.uniform1f(uS,S);gl.uniform1f(ud,dpr);gl.uniform2f(ur,W,H);gl.uniform1f(ua,abierto===null?0:Math.min(1,(seg-abierto)/.9));
+  coloca();regalo.classList.toggle('ver',t>12.8&&abierto===null);
+  gl.drawArrays(gl.POINTS,0,total);
+  if(t>13){tip.classList.add('ver')}
+  requestAnimationFrame(cuadro);
+}
+requestAnimationFrame(cuadro);
 </script>
 </body>
 </html>
